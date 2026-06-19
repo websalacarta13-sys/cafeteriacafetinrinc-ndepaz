@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafetín Rincón De Paz — León, Nicaragua</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Italiana&family=Cormorant+Infant:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Cinzel:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --diamond-blue: #00d4ff;
+            --diamond-light: #7ee8ff;
+            --diamond-dark: #0066cc;
+            --diamond-deep: #001a33;
+            --diamond-mid: #003d7a;
+            --diamond-glow: rgba(0, 212, 255, 0.3);
+            --diamond-shine: rgba(126, 232, 255, 0.6);
+            --gold: #ffd700;
+            --gold-soft: #ffe55c;
+            --gold-pale: #fff3b0;
+            --white: #ffffff;
+            --off-white: #e8f4f8;
+        }
+
+        body {
+            font-family: 'Cormorant Infant', serif;
+            background: linear-gradient(180deg, var(--diamond-deep) 0%, #000d1a 100%);
+            color: var(--white);
+            overflow-x: hidden;
+            position: relative;
+            font-weight: 300;
+        }
+
+        /* ====== PÉTALOS BRILLANTES TIPO DIAMANTE ====== */
+        .petals-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            top: -60px;
+            background: linear-gradient(135deg, 
+                rgba(0, 212, 255, 0.9) 0%, 
+                rgba(126, 232, 255, 0.7) 30%,
+                rgba(0, 102, 204, 0.8) 60%,
+                rgba(0, 212, 255, 0.4) 100%);
+            border-radius: 50% 0 50% 0;
+            box-shadow: 
+                0 0 15px rgba(0, 212, 255, 0.6),
+                0 0 30px rgba(0, 212, 255, 0.3),
+                inset 0 0 10px rgba(255, 255, 255, 0.3);
+            animation: fall linear infinite;
+            backdrop-filter: blur(1px);
+        }
+
+        .petal::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 20%;
+            width: 30%;
+            height: 30%;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            filter: blur(2px);
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg) translateX(0) scale(1);
+                opacity: 0.9;
+            }
+            15% {
+                transform: translateY(15vh) rotate(60deg) translateX(25px) scale(1.1);
+            }
+            30% {
+                transform: translateY(30vh) rotate(120deg) translateX(-15px) scale(0.9);
+            }
+            45% {
+                transform: translateY(45vh) rotate(180deg) translateX(20px) scale(1.05);
+            }
+            60% {
+                transform: translateY(60vh) rotate(240deg) translateX(-25px) scale(0.95);
+            }
+            75% {
+                transform: translateY(75vh) rotate(300deg) translateX(10px) scale(1);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(110vh) rotate(420deg) translateX(0) scale(0.8);
+                opacity: 0;
+            }
+        }
+
+        /* ====== HEADER ELEGANTE ====== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 13, 26, 0.88);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.15);
+            box-shadow: 0 5px 30px rgba(0, 212, 255, 0.08);
+        }
+
+        .header-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.2rem;
+            font-weight: 400;
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            letter-spacing: 1px;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .logo i {
+            color: var(--diamond-blue);
+            font-size: 1.6rem;
+            text-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 38px;
+        }
+
+        nav a {
+            font-family: 'Cormorant Infant', serif;
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 1.15rem;
+            transition: all 0.4s;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            width: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--diamond-blue), transparent);
+            transition: all 0.4s;
+            transform: translateX(-50%);
+        }
+
+        nav a:hover {
+            color: var(--diamond-light);
+            text-shadow: 0 0 12px rgba(0, 212, 255, 0.4);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .btn-nav {
+            font-family: 'Cinzel', serif;
+            background: transparent;
+            color: var(--diamond-blue);
+            padding: 10px 28px;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            text-decoration: none;
+            border: 1px solid rgba(0, 212, 255, 0.35);
+            transition: all 0.4s;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .btn-nav:hover {
+            background: rgba(0, 212, 255, 0.1);
+            border-color: var(--diamond-blue);
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.25);
+            color: var(--diamond-light);
+        }
+
+        /* ====== HERO ELEGANTE ====== */
+        .hero {
+            margin-top: 76px;
+            min-height: 92vh;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(0, 212, 255, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(0, 102, 204, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(0, 212, 255, 0.04) 0%, transparent 50%),
+                linear-gradient(180deg, #000d1a 0%, var(--diamond-deep) 40%, #000d1a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 40%, rgba(0, 212, 255, 0.02) 0%, transparent 40%),
+                radial-gradient(circle at 70% 60%, rgba(0, 102, 204, 0.02) 0%, transparent 40%);
+        }
+
+        .hero-diamond {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.03), rgba(0, 102, 204, 0.05));
+            transform: rotate(45deg);
+            border: 1px solid rgba(0, 212, 255, 0.08);
+            top: 10%;
+            right: -100px;
+            animation: diamondFloat 8s ease-in-out infinite;
+        }
+
+        .hero-diamond:nth-child(2) {
+            width: 250px;
+            height: 250px;
+            bottom: 10%;
+            left: -50px;
+            top: auto;
+            animation-delay: -4s;
+        }
+
+        @keyframes diamondFloat {
+            0%, 100% { transform: rotate(45deg) translateY(0); }
+            50% { transform: rotate(45deg) translateY(-20px); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            padding: 40px 20px;
+            max-width: 950px;
+        }
+
+        .hero-pretitle {
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+            font-weight: 400;
+            color: var(--diamond-light);
+            margin-bottom: 20px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            opacity: 0.85;
+            animation: fadeInUp 1.4s ease;
+        }
+
+        .hero h1 {
+            font-family: 'Italiana', serif;
+            font-size: 5.5rem;
+            font-weight: 400;
+            margin-bottom: 25px;
+            line-height: 1.05;
+            animation: fadeInUp 1.4s ease 0.2s both;
+            background: linear-gradient(135deg, var(--white) 0%, var(--diamond-light) 50%, var(--diamond-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 span {
+            font-family: 'Great Vibes', cursive;
+            font-size: 6rem;
+            font-weight: 400;
+            background: linear-gradient(135deg, var(--diamond-blue), var(--gold-soft));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+            margin: 0 10px;
+            text-shadow: none;
+        }
+
+        .hero-desc {
+            font-family: 'Cormorant Infant', serif;
+            font-size: 1.6rem;
+            font-weight: 300;
+            font-style: italic;
+            margin-bottom: 55px;
+            opacity: 0.8;
+            animation: fadeInUp 1.4s ease 0.4s both;
+            color: var(--off-white);
+            letter-spacing: 1px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            animation: fadeInUp 1.4s ease 0.6s both;
+        }
+
+        .btn-primary {
+            font-family: 'Cinzel', serif;
+            background: linear-gradient(135deg, var(--diamond-blue), var(--diamond-dark));
+            color: var(--white);
+            padding: 16px 45px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.4s;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            box-shadow: 0 5px 25px rgba(0, 212, 255, 0.2);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.35);
+            background: linear-gradient(135deg, var(--diamond-light), var(--diamond-blue));
+        }
+
+        .btn-secondary {
+            font-family: 'Cinzel', serif;
+            background: transparent;
+            color: var(--white);
+            padding: 16px 45px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border: 1px solid rgba(0, 212, 255, 0.4);
+            transition: all 0.4s;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 212, 255, 0.08);
+            border-color: var(--diamond-blue);
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.2);
+            color: var(--diamond-light);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ====== FEATURES BANNER DIAMANTE ====== */
+        .features-banner {
+            background: linear-gradient(180deg, rgba(0, 26, 51, 0.95), rgba(0, 13, 26, 0.98));
+            padding: 55px 0;
+            position: relative;
+            z-index: 2;
+            border-top: 1px solid rgba(0, 212, 255, 0.08);
+            border-bottom: 1px solid rgba(0, 212, 255, 0.08);
+        }
+
+        .features-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            padding: 0 35px;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 25px;
+            position: relative;
+        }
+
+        .feature-item::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 1px;
+            height: 50%;
+            background: linear-gradient(to bottom, transparent, rgba(0, 212, 255, 0.15), transparent);
+            transform: translateY(-50%);
+        }
+
+        .feature-item:first-child::before {
+            display: none;
+        }
+
+        .feature-item i {
+            font-size: 2rem;
+            color: var(--diamond-blue);
+            margin-bottom: 18px;
+            text-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+        }
+
+        .feature-item h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            margin-bottom: 8px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .feature-item p {
+            font-family: 'Cormorant Infant', serif;
+            font-size: 1.1rem;
+            opacity: 0.65;
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        /* ====== SECCIONES GENERALES ====== */
+        section {
+            padding: 100px 35px;
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-title h2 {
+            font-family: 'Italiana', serif;
+            font-size: 3.5rem;
+            font-weight: 400;
+            margin-bottom: 18px;
+            background: linear-gradient(135deg, var(--white), var(--diamond-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 3px;
+        }
+
+        .section-title p {
+            font-family: 'Cormorant Infant', serif;
+            font-size: 1.35rem;
+            opacity: 0.7;
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 300;
+            font-style: italic;
+            letter-spacing: 0.5px;
+        }
+
+        .diamond-divider {
+            width: 100px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--diamond-blue), transparent);
+            margin: 22px auto;
+            position: relative;
+        }
+
+        .diamond-divider::after {
+            content: '◆';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--diamond-blue);
+            font-size: 0.7rem;
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+
+        /* ====== MENÚ ====== */
+        .menu-section {
+            background: linear-gradient(180deg, #000d1a, var(--diamond-deep));
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+        }
+
+        .menu-card {
+            background: linear-gradient(145deg, rgba(0, 26, 51, 0.8), rgba(0, 13, 26, 0.9));
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.5s;
+            border: 1px solid rgba(0, 212, 255, 0.08);
+            position: relative;
+        }
+
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.04), transparent);
+            transition: left 0.7s;
+        }
+
+        .menu-card:hover::before {
+            left: 100%;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.4),
+                0 0 30px rgba(0, 212, 255, 0.1);
+            border-color: rgba(0, 212, 255, 0.25);
+        }
+
+        .menu-card-img {
+            height: 220px;
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.25), rgba(0, 212, 255, 0.15));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-card-img::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.08) 0%, transparent 70%);
+        }
+
+        .menu-card-content {
+            padding: 32px;
+        }
+
+        .menu-card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.15rem;
+            margin-bottom: 12px;
+            color: var(--diamond-light);
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .menu-card p {
+            font-family: 'Cormorant Infant', serif;
+            font-size: 1.15rem;
+            opacity: 0.75;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .price {
+            display: inline-block;
+            margin-top: 18px;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.12), rgba(0, 102, 204, 0.18));
+            color: var(--diamond-light);
+            padding: 7px 22px;
+            border-radius: 25px;
+            font-family: 'Cinzel', serif;
+            font-weight: 500;
+            font-size: 0.85rem;
+            border: 1px solid rgba(0, 212, 255, 0.18);
+            letter-spacing: 1px;
+        }
+
+        /* ====== OPINIONES ====== */
+        .reviews-section {
+            background: linear-gradient(180deg, var(--diamond-deep), #000d1a);
+            position: relative;
+        }
+
+        .reviews-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.15), transparent);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+        }
+
+        .review-card {
+            background: linear-gradient(145deg, rgba(0, 26, 51, 0.6), rgba(0, 13, 26, 0.8));
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 212, 255, 0.08);
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .review-card::after {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            color: rgba(0, 212, 255, 0.08);
+            line-height: 1;
+        }
+
+        .review-card:hover {
+            border-color: rgba(0, 212, 255, 0.25);
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.06);
+        }
+
+        .review-stars {
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            letter-spacing: 3px;
+        }
+
+        .review-text {
+            font-family: 'Cormorant Infant', serif;
+            font-style: italic;
+            margin-bottom: 28px;
+            line-height: 1.9;
+            opacity: 0.88;
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .reviewer-avatar {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(135deg, var(--diamond-blue), var(--diamond-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            color: var(--white);
+            font-size: 0.85rem;
+            border: 2px solid rgba(0, 212, 255, 0.25);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.15);
+            letter-spacing: 1px;
+        }
+
+        .reviewer-info h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .reviewer-info span {
+            font-family: 'Cormorant Infant', serif;
+            font-size: 1rem;
+            opacity: 0.55;
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        /* ====== UBICACIÓN ====== */
+        .location-section {
+            background: linear-gradient(180deg, #000d1a, var(--diamond-deep));
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .location-info h3 {
+            font-family: 'Italiana', serif;
+            font-size: 2.4rem;
+            margin-bottom: 35px;
+            color: var(--diamond-light);
+            font-weight: 400;
+            letter-spacing: 2px;
+        }
+
+        .location-details {
+            margin-bottom: 40px;
+        }
+
+        .location-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            margin-bottom: 25px;
+            padding: 18px;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .location-item:hover {
+            background: rgba(0, 212, 255, 0.04);
+        }
+
+        .location-item i {
+            font-size: 1.2rem;
+            color: var(--diamond-blue);
+            margin-top: 4px;
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+        }
+
+        .location-item div h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            margin-bottom: 6px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .location-item div p {
+            font-family: 'Cormorant Infant', serif;
+            opacity: 0.75;
+            line-height: 1.7;
+            font-size: 1.15rem;
+            font-weight: 300;
+        }
+
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.5),
+                0 0 30px rgba(0, 212, 255, 0.08);
+            border: 1px solid rgba(0, 212, 255, 0.15);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 450px;
+            border: none;
+            filter: hue-rotate(200deg) saturate(1.5);
+        }
+
+        /* ====== HORARIOS ====== */
+        .hours-section {
+            background: linear-gradient(180deg, var(--diamond-deep), #000d1a);
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 15px;
+            text-align: center;
+        }
+
+        .day-card {
+            background: linear-gradient(145deg, rgba(0, 26, 51, 0.7), rgba(0, 13, 26, 0.8));
+            padding: 32px 12px;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 212, 255, 0.08);
+            transition: all 0.4s;
+        }
+
+        .day-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 212, 255, 0.25);
+            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.08);
+        }
+
+        .day-card.today {
+            border: 1px solid var(--diamond-blue);
+            background: linear-gradient(145deg, rgba(0, 212, 255, 0.08), rgba(0, 102, 204, 0.12));
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.12);
+        }
+
+        .day-card h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            color: var(--diamond-light);
+            letter-spacing: 3px;
+            font-weight: 500;
+        }
+
+        .day-card .time {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 0.95rem;
+            font-weight: 400;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .day-card .closed {
+            font-family: 'Cinzel', serif;
+            color: #ff6b6b;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-top: 12px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(255, 107, 107, 0.2);
+        }
+
+        /* ====== GALERÍA ====== */
+        .gallery-section {
+            background: linear-gradient(180deg, #000d1a, var(--diamond-deep));
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-item {
+            height: 280px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.5s;
+            border: 1px solid rgba(0, 212, 255, 0.08);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 13, 26, 0.5), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+            border-color: rgba(0, 212, 255, 0.25);
+            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.1);
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* ====== CONTACTO / LLÁMANOS AL FINAL ====== */
+        .contact-section {
+            background: linear-gradient(180deg, var(--diamond-deep), #000510);
+            padding: 100px 35px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--diamond-blue), transparent);
+        }
+
+        .contact-bg-diamond {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border: 1px solid rgba(0, 212, 255, 0.04);
+            transform: rotate(45deg);
+            top: -200px;
+            right: -200px;
+        }
+
+        .contact-bg-diamond:nth-child(2) {
+            width: 300px;
+            height: 300px;
+            bottom: -100px;
+            left: -100px;
+            top: auto;
+            right: auto;
+        }
+
+        .contact-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-section .section-title h2 {
+            font-size: 3.8rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .contact-info h3 {
+            font-family: 'Italiana', serif;
+            font-size: 2.2rem;
+            margin-bottom: 18px;
+            color: var(--diamond-light);
+            font-weight: 400;
+            letter-spacing: 2px;
+        }
+
+        .contact-info > p {
+            font-family: 'Cormorant Infant', serif;
+            font-size: 1.25rem;
+            opacity: 0.75;
+            margin-bottom: 45px;
+            font-weight: 300;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            padding: 28px 32px;
+            background: linear-gradient(145deg, rgba(0, 26, 51, 0.6), rgba(0, 13, 26, 0.8));
+            border-radius: 15px;
+            border: 1px solid rgba(0, 212, 255, 0.1);
+            transition: all 0.4s;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        .contact-method:hover {
+            border-color: rgba(0, 212, 255, 0.35);
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.08);
+            transform: translateX(12px);
+        }
+
+        .contact-icon {
+            width: 58px;
+            height: 58px;
+            background: linear-gradient(135deg, var(--diamond-blue), var(--diamond-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: var(--white);
+            border: 2px solid rgba(0, 212, 255, 0.25);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.15);
+            flex-shrink: 0;
+        }
+
+        .contact-method div h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.05rem;
+            margin-bottom: 5px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .contact-method div p {
+            font-family: 'Cormorant Infant', serif;
+            opacity: 0.65;
+            font-size: 1.1rem;
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        .contact-visual {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .phone-ring {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.08), rgba(0, 102, 204, 0.12));
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: pulseRing 2.5s ease-in-out infinite;
+        }
+
+        .phone-ring::before,
+        .phone-ring::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 212, 255, 0.08);
+        }
+
+        .phone-ring::before {
+            width: 260px;
+            height: 260px;
+            animation: pulseRing 2.5s ease-in-out infinite 0.5s;
+        }
+
+        .phone-ring::after {
+            width: 320px;
+            height: 320px;
+            animation: pulseRing 2.5s ease-in-out infinite 1s;
+        }
+
+        @keyframes pulseRing {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.7;
+            }
+            50% {
+                transform: scale(1.05);
+                opacity: 0.3;
+            }
+        }
+
+        .phone-ring i {
+            font-size: 3.5rem;
+            color: var(--diamond-blue);
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+            animation: phoneShake 3s ease-in-out infinite;
+        }
+
+        @keyframes phoneShake {
+            0%, 100% { transform: rotate(0deg); }
+            5% { transform: rotate(-15deg); }
+            10% { transform: rotate(15deg); }
+            15% { transform: rotate(-10deg); }
+            20% { transform: rotate(10deg); }
+            25% { transform: rotate(0deg); }
+        }
+
+        .contact-visual-text {
+            margin-top: 45px;
+            text-align: center;
+        }
+
+        .contact-visual-text h4 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: var(--diamond-light);
+            font-weight: 400;
+        }
+
+        .contact-visual-text p {
+            font-family: 'Cormorant Infant', serif;
+            font-size: 1.2rem;
+            opacity: 0.65;
+            font-weight: 300;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        /* ====== FOOTER ====== */
+        footer {
+            background: #000510;
+            padding: 65px 35px 35px;
+            border-top: 1px solid rgba(0, 212, 255, 0.06);
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+        }
+
+        .footer-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2rem;
+            margin-bottom: 18px;
+            color: var(--diamond-light);
+            font-weight: 400;
+        }
+
+        .footer-brand p {
+            font-family: 'Cormorant Infant', serif;
+            opacity: 0.7;
+            line-height: 1.9;
+            margin-bottom: 28px;
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 14px;
+        }
+
+        .social-links a {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, rgba(0, 26, 51, 0.8), rgba(0, 13, 26, 0.9));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--diamond-blue);
+            text-decoration: none;
+            transition: all 0.4s;
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            font-size: 1rem;
+        }
+
+        .social-links a:hover {
+            background: linear-gradient(135deg, var(--diamond-blue), var(--diamond-dark));
+            color: var(--white);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 212, 255, 0.25);
+            border-color: var(--diamond-blue);
+        }
+
+        .footer-column h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+            color: var(--diamond-light);
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column a {
+            font-family: 'Cormorant Infant', serif;
+            color: var(--white);
+            text-decoration: none;
+            opacity: 0.65;
+            transition: all 0.3s;
+            font-size: 1.05rem;
+            font-weight: 300;
+        }
+
+        .footer-column a:hover {
+            opacity: 1;
+            color: var(--diamond-light);
+            padding-left: 6px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 35px;
+            border-top: 1px solid rgba(0, 212, 255, 0.06);
+            opacity: 0.55;
+            font-size: 0.95rem;
+            font-family: 'Cormorant Infant', serif;
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        .footer-bottom i {
+            color: var(--diamond-blue);
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+        }
+
+        /* ====== RESPONSIVE ====== */
+        @media (max-width: 968px) {
+            .hero h1 { font-size: 4rem; }
+            .hero h1 span { font-size: 4.5rem; }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .menu-grid { grid-template-columns: repeat(2, 1fr); }
+            .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+            .location-grid { grid-template-columns: 1fr; }
+            .hours-grid { grid-template-columns: repeat(3, 1fr); }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-content { grid-template-columns: 1fr 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .contact-visual { order: -1; margin-bottom: 40px; }
+        }
+
+        @media (max-width: 600px) {
+            nav { display: none; }
+            .hero h1 { font-size: 2.8rem; }
+            .hero h1 span { font-size: 3.2rem; }
+            .hero-pretitle { font-size: 0.8rem; letter-spacing: 3px; }
+            .hero-buttons { flex-direction: column; }
+            .features-grid,
+            .menu-grid,
+            .reviews-grid,
+            .hours-grid,
+            .gallery-grid { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: 1fr; }
+            .section-title h2 { font-size: 2.4rem; }
+        }
+
+        /* ====== SCROLL ANIMATIONS ====== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.2s, transform 1.2s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ====== SCROLLBAR PERSONALIZADA ====== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--diamond-deep);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--diamond-blue), var(--diamond-dark));
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--diamond-light);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ====== PÉTALOS BRILLANTES CAYENDO ====== -->
+    <div class="petals-container" id="petalsContainer"></div>
+
+    <!-- ====== HEADER ====== -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-mug-hot"></i>
+                Cafetín Rincón De Paz
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#menu">Menú</a></li>
+                    <li><a href="#opiniones">Opiniones</a></li>
+                    <li><a href="#ubicacion">Ubicación</a></li>
+                    <li><a href="#horarios">Horarios</a></li>
+                    <li><a href="#contacto">Contáctanos</a></li>
+                </ul>
+            </nav>
+            <a href="#contacto" class="btn-nav">
+                <i class="fas fa-phone"></i> Llámanos
+            </a>
+        </div>
+    </header>
+
+    <!-- ====== HERO ====== -->
+    <section class="hero" id="inicio">
+        <div class="hero-diamond"></div>
+        <div class="hero-diamond"></div>
+        <div class="hero-content">
+            <p class="hero-pretitle">Cafetería Artesanal</p>
+            <h1>El sabor de la <span>paz</span> en cada taza</h1>
+            <p class="hero-desc">Disfruta del mejor café de León, Nicaragua en un ambiente acogedor y elegante</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn-primary">
+                    <i class="fas fa-coffee"></i> Ver Menú
+                </a>
+                <a href="#ubicacion" class="btn-secondary">
+                    Cómo Llegar
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== FEATURES BANNER ====== -->
+    <div class="features-banner">
+        <div class="features-grid">
+            <div class="feature-item">
+                <i class="fas fa-gem"></i>
+                <h3>4.5 Estrellas</h3>
+                <p>Calificación en Google</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-coffee"></i>
+                <h3>Café Nicaragüense</h3>
+                <p>100% Grano Local</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-leaf"></i>
+                <h3>Ingredientes Frescos</h3>
+                <p>Productos Naturales</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-heart"></i>
+                <h3>Atención Cálida</h3>
+                <p>Servicio Familiar</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====== MENÚ ====== -->
+    <section class="menu-section" id="menu">
+        <div class="section-title fade-in">
+            <h2>Nuestro Menú</h2>
+            <div class="diamond-divider"></div>
+            <p>Delicias preparadas con amor y los mejores ingredientes de Nicaragua</p>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-card fade-in">
+                <div class="menu-card-img">
+                    <i class="fas fa-mug-hot"></i>
+                </div>
+                <div class="menu-card-content">
+                    <h3>Cafés Especiales</h3>
+                    <p>Americano, cappuccino, latte, espresso y café frío. Preparados con granos seleccionados de Nicaragua.</p>
+                    <span class="price">Desde C$35</span>
+                </div>
+            </div>
+            <div class="menu-card fade-in">
+                <div class="menu-card-img">
+                    <i class="fas fa-blender"></i>
+                </div>
+                <div class="menu-card-content">
+                    <h3>Frappés & Batidos</h3>
+                    <p>Frappés de café, batidos de frutas tropicales, malteadas y smoothies refrescantes.</p>
+                    <span class="price">Desde C$50</span>
+                </div>
+            </div>
+            <div class="menu-card fade-in">
+                <div class="menu-card-img">
+                    <i class="fas fa-lemon"></i>
+                </div>
+                <div class="menu-card-content">
+                    <h3>Té & Refrescos</h3>
+                    <p>Té de limón recomendado, té helado, refrescos naturales y aguas frescas.</p>
+                    <span class="price">Desde C$25</span>
+                </div>
+            </div>
+            <div class="menu-card fade-in">
+                <div class="menu-card-img">
+                    <i class="fas fa-bread-slice"></i>
+                </div>
+                <div class="menu-card-content">
+                    <h3>Tostadas & Waffles</h3>
+                    <p>Tostadas con fruta fresca, waffles belgas, panini y sándwiches gourmet.</p>
+                    <span class="price">Desde C$45</span>
+                </div>
+            </div>
+            <div class="menu-card fade-in">
+                <div class="menu-card-img">
+                    <i class="fas fa-drumstick-bite"></i>
+                </div>
+                <div class="menu-card-content">
+                    <h3>Platos Salados</h3>
+                    <p>Pollo a la plancha, wraps, ensaladas frescas y opciones del día.</p>
+                    <span class="price">Desde C$80</span>
+                </div>
+            </div>
+            <div class="menu-card fade-in">
+                <div class="menu-card-img">
+                    <i class="fas fa-cookie"></i>
+                </div>
+                <div class="menu-card-content">
+                    <h3>Postres & Dulces</h3>
+                    <p>Pasteles caseros, galletas artesanales, brownies y repostería nicaragüense.</p>
+                    <span class="price">Desde C$30</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== OPINIONES ====== -->
+    <section class="reviews-section" id="opiniones">
+        <div class="section-title fade-in">
+            <h2>Lo que dicen nuestros clientes</h2>
+            <div class="diamond-divider"></div>
+            <p>72 opiniones verificadas con una calificación promedio de 4.5 estrellas</p>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card fade-in">
+                <div class="review-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">"Un lugar excepcional, lindo, limpio, la vista es hermosa. El café es delicioso y la atención es muy cálida. Definitivamente mi lugar favorito en León."</p>
+                <div class="reviewer">
+                    <div class="reviewer-avatar">CM</div>
+                    <div class="reviewer-info">
+                        <h4>Camila M.</h4>
+                        <span>Hace 2 semanas</span>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card fade-in">
+                <div class="review-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <p class="review-text">"Excelente café y ambiente acogedor. El té de limón es altamente recomendado. Los batidos de fruta son frescos y deliciosos. Volveré pronto."</p>
+                <div class="reviewer">
+                    <div class="reviewer-avatar">JR</div>
+                    <div class="reviewer-info">
+                        <h4>José R.</h4>
+                        <span>Hace 1 mes</span>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card fade-in">
+                <div class="review-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">"Perfecto para desayunar o tomar un café por la tarde. Las tostadas con fruta son increíbles y el servicio es muy rápido. Un rincón de paz en verdad."</p>
+                <div class="reviewer">
+                    <div class="reviewer-avatar">ML</div>
+                    <div class="reviewer-info">
+                        <h4>María L.</h4>
+                        <span>Hace 3 semanas</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== UBICACIÓN ====== -->
+    <section class="location-section" id="ubicacion">
+        <div class="section-title fade-in">
+            <h2>Encuéntranos</h2>
+            <div class="diamond-divider"></div>
+            <p>Estamos ubicados en el corazón de León, cerca de la Clínica Amocsa</p>
+        </div>
+        <div class="location-grid">
+            <div class="location-info fade-in">
+                <h3><i class="fas fa-map-marker-alt"></i> Visítanos</h3>
+                <div class="location-details">
+                    <div class="location-item">
+                        <i class="fas fa-location-arrow"></i>
+                        <div>
+                            <h4>Dirección</h4>
+                            <p>C4PG+G35, 1ra Calle NE<br>León, Nicaragua</p>
+                        </div>
+                    </div>
+                    <div class="location-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Horario de Atención</h4>
+                            <p>Lunes a Sábado: 8:00 AM - 6:00 PM<br>Domingo: Cerrado</p>
+                        </div>
+                    </div>
+                    <div class="location-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Contacto</h4>
+                            <p>Disponible en el local<br>¡Te esperamos!</p>
+                        </div>
+                    </div>
+                    <div class="location-item">
+                        <i class="fas fa-landmark"></i>
+                        <div>
+                            <h4>Referencia</h4>
+                            <p>Cerca del Hospital de Clínica Amocsa<br>Plaza León, a la par de Sportcenter</p>
+                        </div>
+                    </div>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=C4PG%2BG35%2C+1ra+Calle+NE%2C+Le%C3%B3n%2C+Nicaragua" target="_blank" class="btn-primary">
+                    <i class="fas fa-directions"></i> Abrir en Google Maps
+                </a>
+            </div>
+            <div class="map-container fade-in">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15611.123456789012!2d-86.8789!3d12.4356!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f7654321abcdef0%3A0x1234567890abcdef!2sCafet%C3%ADn%20Rinc%C3%B3n%20De%20Paz!5e0!3m2!1ses!2sni!4v1700000000000!5m2!1ses!2sni" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== HORARIOS ====== -->
+    <section class="hours-section" id="horarios">
+        <div class="section-title fade-in">
+            <h2>Horarios de Atención</h2>
+            <div class="diamond-divider"></div>
+            <p>Estamos aquí para servirte de lunes a sábado</p>
+        </div>
+        <div class="hours-grid fade-in">
+            <div class="day-card" id="mon">
+                <h4>Lunes</h4>
+                <div class="time">8:00 AM</div>
+                <div style="opacity: 0.4; margin: 6px 0; font-family: 'Cormorant Infant', serif; font-style: italic;">a</div>
+                <div class="time">6:00 PM</div>
+            </div>
+            <div class="day-card" id="tue">
+                <h4>Martes</h4>
+                <div class="time">8:00 AM</div>
+                <div style="opacity: 0.4; margin: 6px 0; font-family: 'Cormorant Infant', serif; font-style: italic;">a</div>
+                <div class="time">6:00 PM</div>
+            </div>
+            <div class="day-card" id="wed">
+                <h4>Miércoles</h4>
+                <div class="time">8:00 AM</div>
+                <div style="opacity: 0.4; margin: 6px 0; font-family: 'Cormorant Infant', serif; font-style: italic;">a</div>
+                <div class="time">6:00 PM</div>
+            </div>
+            <div class="day-card" id="thu">
+                <h4>Jueves</h4>
+                <div class="time">8:00 AM</div>
+                <div style="opacity: 0.4; margin: 6px 0; font-family: 'Cormorant Infant', serif; font-style: italic;">a</div>
+                <div class="time">6:00 PM</div>
+            </div>
+            <div class="day-card" id="fri">
+                <h4>Viernes</h4>
+                <div class="time">8:00 AM</div>
+                <div style="opacity: 0.4; margin: 6px 0; font-family: 'Cormorant Infant', serif; font-style: italic;">a</div>
+                <div class="time">6:00 PM</div>
+            </div>
+            <div class="day-card" id="sat">
+                <h4>Sábado</h4>
+                <div class="time">8:00 AM</div>
+                <div style="opacity: 0.4; margin: 6px 0; font-family: 'Cormorant Infant', serif; font-style: italic;">a</div>
+                <div class="time">6:00 PM</div>
+            </div>
+            <div class="day-card" id="sun">
+                <h4>Domingo</h4>
+                <div class="closed">CERRADO</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== GALERÍA ====== -->
+    <section class="gallery-section">
+        <div class="section-title fade-in">
+            <h2>Galería</h2>
+            <div class="diamond-divider"></div>
+            <p>Un vistazo a nuestro ambiente y delicias</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&h=300&fit=crop" alt="Café artesanal">
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=400&h=300&fit=crop" alt="Interior cafetería">
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&h=300&fit=crop" alt="Frappé">
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&h=300&fit=crop" alt="Taza de café">
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== CONTACTO / LLÁMANOS — AL FINAL ====== -->
+    <section class="contact-section" id="contacto">
+        <div class="contact-bg-diamond"></div>
+        <div class="contact-bg-diamond"></div>
+        <div class="contact-container">
+            <div class="section-title fade-in">
+                <h2>Contáctanos</h2>
+                <div class="diamond-divider"></div>
+                <p>Estamos a un clic o una llamada de distancia</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info fade-in">
+                    <h3>¿Tienes alguna pregunta?</h3>
+                    <p>Nos encantaría saber de ti. Escríbenos, llámanos o visítanos. Nuestro equipo está listo para atenderte con la misma calidez que ponemos en cada taza de café.</p>
+                    <div class="contact-methods">
+                        <a href="tel:+50500000000" class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Llámanos</h4>
+                                <p>+505 XXXX XXXX</p>
+                            </div>
+                        </a>
+                        <a href="mailto:info@rincondepaz.ni" class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4>Escríbenos</h4>
+                                <p>info@rincondepaz.ni</p>
+                            </div>
+                        </a>
+                        <a href="https://wa.me/50500000000" class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <h4>WhatsApp</h4>
+                                <p>Envíanos un mensaje</p>
+                            </div>
+                        </a>
+                        <a href="#ubicacion" class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Visítanos</h4>
+                                <p>1ra Calle NE, León, Nicaragua</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="contact-visual fade-in">
+                    <div class="phone-ring">
+                        <i class="fas fa-phone-volume"></i>
+                    </div>
+                    <div class="contact-visual-text">
+                        <h4>¡Llámanos ahora!</h4>
+                        <p>Estamos listos para atenderte</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== FOOTER ====== -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3><i class="fas fa-mug-hot"></i> Cafetín Rincón De Paz</h3>
+                <p>Tu lugar de paz en León, Nicaragua. Disfruta del mejor café nicaragüense en un ambiente acogedor y elegante. ¡Te esperamos con los brazos abiertos!</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Enlaces</h4>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#menu">Menú</a></li>
+                    <li><a href="#opiniones">Opiniones</a></li>
+                    <li><a href="#ubicacion">Ubicación</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Productos</h4>
+                <ul>
+                    <li><a href="#">Cafés Especiales</a></li>
+                    <li><a href="#">Frappés</a></li>
+                    <li><a href="#">Batidos Naturales</a></li>
+                    <li><a href="#">Desayunos</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contacto</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> 1ra Calle NE, León</li>
+                    <li><i class="fas fa-clock"></i> Lun-Sab: 8AM-6PM</li>
+                    <li><i class="fas fa-envelope"></i> info@rincondepaz.ni</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p> 2024 Cafetín Rincón De Paz. Todos los derechos reservados. | Hecho con <i class="fas fa-gem"></i> en León, Nicaragua</p>
+        </div>
+    </footer>
+
+    <script>
+        // ====== GENERAR PÉTALOS BRILLANTES ======
+        function createPetals() {
+            const container = document.getElementById('petalsContainer');
+            const petalCount = 50;
+            
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                
+                const size = Math.random() * 18 + 10;
+                const left = Math.random() * 100;
+                const duration = Math.random() * 10 + 8;
+                const delay = Math.random() * 12;
+                
+                petal.style.width = size + 'px';
+                petal.style.height = size + 'px';
+                petal.style.left = left + '%';
+                petal.style.animationDuration = duration + 's';
+                petal.style.animationDelay = delay + 's';
+                
+                container.appendChild(petal);
+            }
+        }
+
+        // ====== SCROLL ANIMATIONS ======
+        function handleScroll() {
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 80) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        // ====== HIGHLIGHT CURRENT DAY ======
+        function highlightToday() {
+            const days = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+            const today = days[new Date().getDay()];
+            const dayCard = document.getElementById(today);
+            if (dayCard) {
+                dayCard.classList.add('today');
+            }
+        }
+
+        // ====== SMOOTH SCROLL ======
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ====== INITIALIZE ======
+        window.addEventListener('load', () => {
+            createPetals();
+            highlightToday();
+            handleScroll();
+        });
+
+        window.addEventListener('scroll', handleScroll);
+    </script>
+</body>
+</html>
